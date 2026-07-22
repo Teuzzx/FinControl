@@ -72,7 +72,7 @@ const SupabaseService = {
         options: { data: userData }
       });
       if (error) return { user: null, error };
-      if (data.user) {
+      if (data.session) {
         this.currentUser = data.user;
         const localUser = {
           id: data.user.id,
@@ -84,8 +84,9 @@ const SupabaseService = {
         };
         Storage.saveUser(localUser);
         Storage.setCurrentUser(localUser);
+        return { user: data.user, error: null };
       }
-      return { user: data.user, error: null };
+      return { user: null, error: new Error('Confirme seu e-mail antes de fazer login. Verifique sua caixa de entrada.') };
     } catch (error) {
       return { user: null, error };
     }
@@ -111,12 +112,22 @@ const SupabaseService = {
         return { user: null, error };
       }
       this.currentUser = data.user;
-      const localUser = Storage.getCurrentUser();
+      let localUser = Storage.getUsers().find(u => u.email === email);
       if (localUser) {
         localUser.supabase_user = data.user.id;
         localUser.lastAccess = Utils.nowISO();
-        Storage.saveUser(localUser);
+      } else {
+        localUser = {
+          id: data.user.id,
+          email,
+          name: data.user.user_metadata?.name || email.split('@')[0],
+          supabase_user: data.user.id,
+          createdAt: Utils.nowISO(),
+          lastAccess: Utils.nowISO()
+        };
       }
+      Storage.saveUser(localUser);
+      Storage.setCurrentUser(localUser);
       return { user: data.user, error: null };
     } catch (error) {
       return { user: null, error };
