@@ -1,0 +1,214 @@
+.stat-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  transition: all var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:active {
+  transform: scale(0.98);
+}
+
+.stat-card .stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-sm);
+}
+
+.stat-card .stat-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.stat-card .stat-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.stat-card .stat-value {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.stat-card .stat-change {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  margin-top: var(--spacing-xs);
+}
+
+.stat-card .stat-change.positive { color: var(--success); }
+.stat-card .stat-change.negative { color: var(--danger); }
+
+.goal-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-lg);
+  transition: all var(--transition-fast);
+}
+
+.goal-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.goal-card .goal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+}
+
+.goal-card .goal-title {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+}
+
+.goal-card .goal-value {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.goal-card .goal-progress {
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: var(--spacing-sm) 0;
+}
+
+.goal-card .goal-progress-bar {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width var(--transition-slow);
+  animation: progressFill 1s ease forwards;
+}
+
+.goal-card .goal-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.goal-card .goal-deadline {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  margin-top: var(--spacing-sm);
+}
+
+.category-card {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius-sm);
+  transition: background var(--transition-fast);
+  cursor: pointer;
+}
+
+.category-card:hover {
+  background: var(--bg-secondary);
+}
+
+.category-card .category-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-card .category-info {
+  flex: 1;
+}
+
+.category-card .category-name {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.category-card .category-type {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.category-card .category-value {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.fixed-expense-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-md);
+  padding: var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  transition: all var(--transition-fast);
+}
+
+.fixed-expense-card:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.fixed-expense-card .fe-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.fixed-expense-card .fe-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.fixed-expense-card .fe-name {
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+}
+
+.fixed-expense-card .fe-category {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.fixed-expense-card .fe-value {
+  font-weight: 700;
+  font-size: var(--font-size-md);
+}
+
+.fixed-expense-card .fe-status {
+  font-size: var(--font-size-xs);
+}
+
+.fixed-expense-card .fe-due {
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 428px) {
+  .stat-card { padding: var(--spacing-sm) var(--spacing-md); }
+  .stat-card .stat-value { font-size: var(--font-size-lg); }
+  .fixed-expense-card { flex-wrap: wrap; }
+}
