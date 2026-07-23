@@ -1,7 +1,24 @@
 const Auth = {
   currentUser: null,
 
-  init() {
+  async init() {
+    if (SupabaseService.isReady()) {
+      const { session } = await SupabaseService.getSession();
+      if (session?.user) {
+        const localUser = {
+          id: session.user.id,
+          email: session.user.email,
+          name: session.user.user_metadata?.name || session.user.email?.split('@')[0],
+          supabase_user: session.user.id,
+          lastAccess: Utils.nowISO()
+        };
+        Storage.saveUser(localUser);
+        Storage.setCurrentUser(localUser);
+        this.currentUser = localUser;
+        return true;
+      }
+    }
+
     this.currentUser = Storage.getCurrentUser();
     if (this.currentUser) {
       this.currentUser.lastAccess = Utils.nowISO();

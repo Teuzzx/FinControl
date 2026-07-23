@@ -2,10 +2,10 @@ const App = {
   currentPage: 'dashboard',
 
   async init() {
-    Storage.init();
+    await Storage.init();
     Theme.init();
 
-    const isLoggedIn = Auth.init();
+    const isLoggedIn = await Auth.init();
     if (isLoggedIn) {
       this.initializeApp(Storage.getCurrentUser());
     } else {
@@ -1029,18 +1029,10 @@ const Settings = {
 
         <div class="card mb-lg">
           <h3 class="card-title mb-md">Supabase</h3>
-          <p class="text-secondary text-sm mb-sm">Configure a integração com Supabase para sincronizar seus dados na nuvem.</p>
-          <form id="supabase-config-form" onsubmit="Settings.saveSupabaseConfig(event)">
-            <div class="form-group">
-              <label class="form-label">URL do Projeto</label>
-              <input class="form-input" type="url" id="supabase-url" value="${settings.supabaseUrl || ''}" placeholder="https://seuprojeto.supabase.co">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Chave Anônima (ANON)</label>
-              <input class="form-input" type="text" id="supabase-key" value="${settings.supabaseAnonKey || ''}" placeholder="Sua chave anônima">
-            </div>
-            <button type="submit" class="btn btn-primary btn-sm">Salvar configuração</button>
-          </form>
+          <div class="flex items-center gap-sm">
+            <span style="width:10px;height:10px;border-radius:50%;background:${SupabaseService.isReady() ? 'var(--success, #00B894)' : 'var(--danger, #D63031)'};display:inline-block"></span>
+            <span class="text-secondary text-sm">${SupabaseService.isReady() ? 'Conectado' : 'Desconectado'}</span>
+          </div>
         </div>
 
         <div class="card mb-lg">
@@ -1107,23 +1099,6 @@ const Settings = {
     );
   },
 
-  saveSupabaseConfig(e) {
-    e.preventDefault();
-    const url = document.getElementById('supabase-url').value.trim();
-    const key = document.getElementById('supabase-key').value.trim();
-    const settings = Storage.getSettings();
-
-    settings.supabaseUrl = url;
-    settings.supabaseAnonKey = key;
-    Storage.saveSettings(settings);
-
-    if (url && key) {
-      SupabaseService.init(url, key);
-      App.showToast('Configuração do Supabase salva!', 'success');
-    } else {
-      App.showToast('Informe a URL e a chave do Supabase.', 'warning');
-    }
-  }
 };
 
 document.addEventListener('DOMContentLoaded', () => App.init());

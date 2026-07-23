@@ -7,8 +7,10 @@ const Storage = {
 
   async init() {
     const settings = this.get('settings');
-    if (settings?.supabaseUrl && settings?.supabaseAnonKey) {
-      await SupabaseService.init(settings.supabaseUrl, settings.supabaseAnonKey);
+    const url = settings?.supabaseUrl || APP_CONFIG?.supabaseUrl;
+    const key = settings?.supabaseAnonKey || APP_CONFIG?.supabaseAnonKey;
+    if (url && key) {
+      await SupabaseService.init(url, key);
     }
     if (!localStorage.getItem(this.prefix + 'initialized')) {
       this.set('users', []);
@@ -194,10 +196,14 @@ const Storage = {
         color: category.color || '#6C5CE7',
         type: category.type
       };
-      if (category.id && !category.id.startsWith('temp_')) {
+      const { data: existing } = await SupabaseService.getData('categories', { id: category.id });
+      if (existing && existing.length > 0) {
         await SupabaseService.updateData('categories', category.id, supabaseData);
       } else {
-        await SupabaseService.insertData('categories', supabaseData);
+        const { data, error } = await SupabaseService.insertData('categories', { id: category.id, ...supabaseData });
+        if (!error && data) {
+          category.id = data.id;
+        }
       }
     }
     const categories = this.getCategories();
@@ -235,12 +241,15 @@ const Storage = {
         status: expense.status || 'pending',
         observation: expense.observation || ''
       };
-      if (expense.id && !expense.id.startsWith('temp_')) {
+      const { data: existing } = await SupabaseService.getData('fixed_expenses', { id: expense.id });
+      if (existing && existing.length > 0) {
         await SupabaseService.updateData('fixed_expenses', expense.id, supabaseData);
       } else {
-        await SupabaseService.insertData('fixed_expenses', supabaseData);
+        const { data, error } = await SupabaseService.insertData('fixed_expenses', { id: expense.id, ...supabaseData });
+        if (!error && data) {
+          expense.id = data.id;
+        }
       }
-      this.logActivity('fixed_expense', expense.id, 'save');
     }
     const expenses = this.getFixedExpenses();
     const existing = expenses.findIndex(e => e.id === expense.id);
@@ -281,12 +290,15 @@ const Storage = {
         deadline: goal.deadline || null,
         description: goal.description || ''
       };
-      if (goal.id && !goal.id.startsWith('temp_')) {
+      const { data: existing } = await SupabaseService.getData('goals', { id: goal.id });
+      if (existing && existing.length > 0) {
         await SupabaseService.updateData('goals', goal.id, supabaseData);
       } else {
-        await SupabaseService.insertData('goals', supabaseData);
+        const { data, error } = await SupabaseService.insertData('goals', { id: goal.id, ...supabaseData });
+        if (!error && data) {
+          goal.id = data.id;
+        }
       }
-      this.logActivity('goal', goal.id, 'save');
     }
     const goals = this.getGoals();
     const existing = goals.findIndex(g => g.id === goal.id);
@@ -422,9 +434,6 @@ const Storage = {
 
   saveSettings(settings) {
     this.set('settings', settings);
-    if (settings.supabaseUrl && settings.supabaseAnonKey) {
-      SupabaseService.init(settings.supabaseUrl, settings.supabaseAnonKey);
-    }
   },
 
   getSharedAccounts() {
